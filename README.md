@@ -8,8 +8,8 @@ what your users asked for into work, and change who can ask, all without leaving
 
 | Skill | What it does |
 |---|---|
-| setup | Adds Malleo to the app in this repository: works out the stack, picks or creates the project, follows the setup guide, stores a test key safely and checks that the server checks in. |
-| insights | Reads your dashboard for a period and reports what matters: the numbers, unusual days, what people asked for, changes that broke and usage against your plan, with next steps. |
+| setup | Adds Malleo to the app in this repository: works out the stack, picks or creates the project, has Malleo run its server with your app's addresses and sign-in, adds Malleo's tag to your pages, connects the databases and code you choose, and checks that the widget loads. |
+| insights | Reads your dashboard for a period and reports what matters: the numbers, unusual days, what people asked for, what happened to their changes, who comes back, changes that broke, usage against your plan and what waits for your team, with next steps. |
 | requests | Groups what your users asked Malleo for and couldn't get, ranks it by how many people asked, and files the ones you choose in Linear, Jira or GitHub Issues, or builds one here. |
 | who-can-ask | Changes who may ask Malleo and how often, shows how many people would gain or lose access, and saves only when you agree. |
 
@@ -20,10 +20,12 @@ five changes a day") and Claude picks the right one. Claude can also use any of 
 
 - The first time Claude uses a Malleo tool, you sign in to Malleo and choose the workspace it works in.
 - Claude acts as you, with your role in the workspace. It can't do anything your role can't.
-- At sign-in you choose what it may do: see insights and settings (always), set things up, and create API keys (off
-  unless you tick it). A new key is shown once and never goes into the chat or into a file that gets committed.
-- Anything risky (pausing or archiving a project, taking access away, revoking a key) shows you a preview first and
-  happens only after you say yes.
+- At sign-in you choose what it may do: see insights and settings (always), set things up, create API keys, and
+  connect databases and code (the last two off unless you tick them). A new key or secret is shown once and never
+  goes into the chat or into a file that gets committed. A database's login or a code host's token goes only to
+  Malleo, kept encrypted, and only an admin can connect a database.
+- Anything risky (pausing or archiving a project, taking access away, revoking a key, disconnecting a database or a
+  code host) shows you a preview first and happens only after you say yes.
 - Every change is in your workspace's audit log, marked as made through Claude.
 - Billing, your team, roles and AI provider keys stay in the dashboard.
 - End the connection at any time in the Malleo dashboard, under Settings or Your account.
@@ -36,7 +38,8 @@ Markdown. Nothing else: the plugin talks only to Malleo Cloud.
 ## Data it sends
 
 Each tool call goes to Malleo's MCP server, signed in as you, with what Claude passes to that tool: a project, a
-period, a rule you asked for, a note. The answers come from your Malleo workspace: figures, settings and what your
+period, a rule you asked for, a note, and, only when you ask for them to be connected, a database's address or a
+code host's access token. The answers come from your Malleo workspace: figures, settings and what your
 app's users asked for. Your users' names and emails stay hidden unless a workspace admin turns them on. Nothing else
 leaves your machine through this plugin. Malleo's [privacy policy](https://getmalleo.com/legal/privacy) covers what
 Malleo keeps.
