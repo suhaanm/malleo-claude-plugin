@@ -4,12 +4,6 @@
 Code to your Malleo Cloud workspace, so you can set Malleo up in your codebase, read what your dashboard says, turn
 what your users asked for into work, and change who can ask, all without leaving your editor.
 
-## Getting started
-
-Add Malleo from the Claude plugin directory. The first time Claude uses a Malleo tool, sign in to Malleo from Claude
-Code's MCP menu: choose the workspace and what Claude may do there. You can change or end this at any time in the
-Malleo dashboard.
-
 ## What you can ask
 
 | Skill | What it does |
@@ -24,6 +18,7 @@ five changes a day") and Claude picks the right one. Claude can also use any of 
 
 ## Safe by design
 
+- The first time Claude uses a Malleo tool, you sign in to Malleo and choose the workspace it works in.
 - Claude acts as you, with your role in the workspace. It can't do anything your role can't.
 - At sign-in you choose what it may do: see insights and settings (always), set things up, and create API keys (off
   unless you tick it). A new key is shown once and never goes into the chat or into a file that gets committed.
