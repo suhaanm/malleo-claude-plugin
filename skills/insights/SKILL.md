@@ -9,11 +9,9 @@ argument-hint: "[period like 7, 30 or 90 days] [project]"
 Report on the user's Malleo workspace the way a good analyst would: a few findings that matter, each with what to do
 about it. Read only. Nothing here changes the workspace unless the user asks for it at the end.
 
-What the user asked for, if anything: $ARGUMENTS
-
 ## 1. Who and what
 
-Call `get_workspace`. If the Malleo tools aren't available, ask the user to run `/mcp`, choose `malleo` and sign in.
+Call `get_workspace`. If the Malleo tools aren't available, ask the user to sign in to Malleo from Claude Code's MCP menu.
 
 Work out the period and project from the request:
 
@@ -61,7 +59,7 @@ Keep it short: findings over tables, and no number without what it means.
 When a next step is something Malleo can do from here, offer it in one line and wait for the user's yes:
 
 - pin a note on an unusual day with `add_chart_note` (a launch, an outage, a price change);
-- file a request in the team's tracker with `send_request_to_tracker` (see `/malleo:requests`);
-- change who can ask or the limits (see `/malleo:who-can-ask`).
+- file a request in the team's tracker with `send_request_to_tracker` (see the requests skill);
+- change who can ask or the limits (see the who-can-ask skill).
 
 Billing, the plan, the team and AI provider keys stay in the dashboard: `get_dashboard_link` gives the page.

@@ -10,8 +10,6 @@ Each Malleo project has rules for who may ask Malleo for changes (everyone signe
 conditions on their sign-in claims) and limits on how many changes a person may make, with tiers for different
 groups. This skill changes them safely.
 
-What the user asked for, if anything: $ARGUMENTS
-
 ## 1. Read what's saved
 
 Call `get_workspace`, then `get_access_rules` for the project. Keep the `stamp`: it proves you are editing what is
@@ -33,8 +31,8 @@ whole objects, so keep everything else as it is.
   and dates included (`"5"`, `"2026-12-31"`), or lists of text.
 - Conditions are `{claim, op, value}` inside groups `{join: "all" | "any" | "none", items: [...]}`, for example
   `{"claim": "plan", "op": "in", "value": ["free", "trial"]}`.
-- Special claims: `$person` (end user ids), `$rollout` (a share of people, 0 to 100), `$now` (dates), `$weekday` and
-  `$time` (days and hours, with a time zone in `tz`).
+- `format` also lists the special claims, for particular people, a share of people, dates, days of the week and
+  hours of the day (with a time zone).
 - Limit tiers are `limits.overrides`, each with a `name`, a `when` and its own limits. The first tier that matches
   applies, so order them from most specific to least.
 - If a call answers with a problem in the draft (a path and what was expected), fix that part and try again.
