@@ -1,0 +1,18 @@
+{
+  "name": "malleo",
+  "description": "Malleo's plugin for Claude Code: set Malleo up in your app and run it from your editor.",
+  "owner": {
+    "name": "Malleo",
+    "email": "support@getmalleo.com",
+    "url": "https://getmalleo.com"
+  },
+  "plugins": [
+    {
+      "name": "malleo",
+      "source": "./",
+      "description": "Set Malleo up in your app, read your dashboard's insights, turn what your users asked for into work, and change who can ask.",
+      "category": "productivity",
+      "tags": ["mcp", "insights", "setup"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "malleo",
+  "displayName": "Malleo",
+  "version": "1.0.0",
+  "description": "Set Malleo up in your app and run it from Claude Code: add it to this codebase, read your dashboard's insights, turn what your users asked for into work, and change who can ask. Connects to Malleo Cloud's MCP server with one sign-in.",
+  "author": {
+    "name": "Malleo",
+    "email": "support@getmalleo.com",
+    "url": "https://getmalleo.com"
+  },
+  "homepage": "https://getmalleo.com/docs#mcp",
+  "repository": "https://github.com/suhaanm/malleo-claude-plugin",
+  "license": "MIT",
+  "keywords": ["malleo", "mcp", "insights", "analytics", "setup", "feature-requests", "access-control"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://getmalleo.com/docs#mcp",
+  "privacyPolicyUrl": "https://getmalleo.com/legal/privacy",
+  "termsOfServiceUrl": "https://getmalleo.com/legal/terms",
+  "network": { "hosts": ["getmalleo.com"] }
+}

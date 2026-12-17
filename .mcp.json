@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "malleo": {
+      "type": "http",
+      "url": "https://getmalleo.com/mcp"
+    }
+  }
+}
