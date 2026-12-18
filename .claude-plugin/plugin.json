@@ -1,7 +1,7 @@
 {
   "name": "malleo",
   "displayName": "Malleo",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Set Malleo up in your app and run it from Claude Code: add it to this codebase with Malleo running its server, read your dashboard's insights, turn what your users asked for into work, and change who can ask. Connects to Malleo Cloud's MCP server with one sign-in.",
   "author": {
     "name": "Malleo",

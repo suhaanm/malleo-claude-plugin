@@ -37,6 +37,20 @@ five changes a day") and Claude picks the right one. Claude can also use any of 
 One connection to Malleo Cloud's MCP server, signed in with OAuth, and the four skills above, written in plain
 Markdown. Nothing else: the plugin talks only to Malleo Cloud.
 
+## AI models behind some answers
+
+Most tools answer straight from your Malleo workspace, with no AI model involved. A few hand part of the work to
+another AI model, and say so in their descriptions:
+
+- **AI summary** (`get_ai_summary`): the written summary of a period is written by a Malleo model, an AI model that
+  Malleo Cloud runs, from your workspace's figures. The text you read is that model's.
+- **Your own AI keys** (`add_ai_key`, `check_ai_key`, `test_ai_model`): adding, checking or testing a key your
+  workspace chose sends a short test message to that key's AI provider (such as OpenAI), and Malleo reports whether
+  its model answered.
+
+The changes your app's users ask Malleo for are written by Malleo models, or by your workspace's own AI provider if
+you chose one. This plugin only reads and reports on them.
+
 ## Data it sends
 
 Each tool call goes to Malleo's MCP server, signed in as you, with what Claude passes to that tool: a project, a
