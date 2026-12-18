@@ -28,12 +28,14 @@ Use the same period for every call below.
 
 Call these, in parallel where you can:
 
-1. `get_insights`: headline figures, what drove the change and the insights the dashboard itself picked out.
+1. `get_insights`: headline figures, what drove the change, the kinds of change over time, the latest activity and
+   the insights the dashboard itself picked out.
 2. `get_unusual_days`: days that stood out in the last week, with the team's own chart notes.
 3. `list_requests`: themes of what people changed, and what Malleo couldn't do on its own and why.
 4. `get_changes_health`: how many changes still work after app updates, and the pages that break most.
-5. `get_usage`: changes and active people against the plan's allowance, what the period is on course for, why
-   calls failed, and usage by project, plan and organisation.
+5. `get_usage`: changes and active people against the plan's allowance, what the period is on course for, use over
+   time and what drove it, the days and hours people use Malleo, why calls failed, and usage by project, plan and
+   organisation.
 6. `get_change_outcomes`: the funnel from ask to kept and published, how long kept changes last, the kinds of change,
    results by plan and organisation, the most used and most hidden, and what the safety check stopped.
 7. `get_people_insights`: new and returning people, weekly cohorts and how concentrated use is.
@@ -41,8 +43,10 @@ Call these, in parallel where you can:
 9. For each project Malleo runs, `get_server_queue`: changes waiting for approval, asks one click would unlock and
    drafted pull requests to review.
 
-For a question about one plan or one organisation, pass `plan` or `organisation` to `get_change_outcomes` and
-`get_people_insights`.
+For a question about one plan or one organisation, pass `plan` or `organisation` to every call that takes them
+(`get_insights`, `get_usage`, `list_requests`, `get_change_outcomes`, `get_people_insights`). `get_insights` and
+`list_requests` also take `kind` (one kind of change) and `page` (one page of the app); `get_usage` takes `billing`
+(Malleo models or the workspace's own AI keys). `grain` groups the figures over time by day, week or month.
 
 Call `get_ai_summary` only if the user asks for Malleo's own written summary: it counts toward a daily limit.
 
@@ -77,4 +81,4 @@ When a next step is something Malleo can do from here, offer it in one line and 
 - file a request in the team's tracker with `send_request_to_tracker` (see the requests skill);
 - change who can ask or the limits (see the who-can-ask skill).
 
-Billing, the plan, the team and AI provider keys stay in the dashboard: `get_dashboard_link` gives the page.
+Billing, the plan and the team stay in the dashboard: `get_dashboard_link` gives the page.

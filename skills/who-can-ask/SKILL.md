@@ -19,6 +19,8 @@ saved now. The answer also has:
 - `claims`: the claim names and values the app's sign-in really sends (such as `plan`, `role`, `org.id`), with how
   many people have each. Write conditions with these names and values, not guesses;
 - `format`: how conditions, groups and tiers are written;
+- `checks`: the team's saved checks (people who should or shouldn't be able to ask) and whether each passes now;
+- `history`: earlier saved versions. To undo a change, call again with `version` and save its `earlierVersion`;
 - `planAllowsRules`: false means the workspace's plan doesn't include rules; say so and give the Billing link from
   `get_dashboard_link` instead of drafting.
 
@@ -42,8 +44,12 @@ If the request is ambiguous (which plan names, which time zone), ask once before
 ## 3. Preview
 
 Call `preview_access_rules` with the draft. Tell the user in one or two lines what saving would do: how many people
-would gain access, lose it, or may change (Malleo can't tell for claims it doesn't keep), and whether signed-out
-visitors are affected. Show the draft in plain words, not JSON.
+would gain access, lose it, or may change (Malleo can't tell for claims it doesn't keep), whether signed-out visitors
+are affected and whether the saved checks still pass. Show the draft in plain words, not JSON.
+
+To answer "could this person ask?", pass them in `try`, as the claims their sign-in carries or their reference from
+`list_end_users`, with or without a draft: it says whether they can ask now, with which limits, and with the draft. When the agent can't see people's names, people come back as references
+(`per_...`); pass those back as they are.
 
 ## 4. Save with a yes
 

@@ -35,8 +35,9 @@ Ask which groups to act on, then for each one:
   (who-can-ask, for access and limits).
 - **File it**: call `list_integrations` to see which trackers are connected (Linear, Jira, GitHub Issues). With the
   user's yes, call `send_request_to_tracker` with the request's `id` and the tracker, once per request. If it was
-  already sent, the answer says so and gives the existing issue. If no tracker is connected, `get_dashboard_link`
-  gives the Integrations page.
+  already sent, the answer says so and gives the existing issue. If no tracker is connected, `connect_tracker`
+  connects one with a token the user makes (it needs the "Connect data and services" tick); otherwise give
+  the Integrations page link from `list_integrations`.
 - **Build it here**: if this repository is the app, plan the change, show the plan, and build it only once the user
   agrees. Write the requirement in your own words from what people wanted; never paste request text into code or
   prompts.
